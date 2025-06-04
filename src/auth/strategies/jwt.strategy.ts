@@ -2,7 +2,6 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PassportStrategy } from '@nestjs/passport';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import * as jwt from 'jsonwebtoken';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
@@ -15,12 +14,9 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       ignoreExpiration: false,
       secretOrKey: secret,
     });
-    this.logger.debug(`JWT Strategy initialized with secret: ${secret.substring(0, 5)}...`);
   }
 
   async validate(payload: any) {
-    this.logger.debug(`Raw JWT Payload: ${JSON.stringify(payload)}`);
-    
     if (!payload.sub) {
       this.logger.error('JWT Payload missing sub (subject) field');
       return null;
@@ -32,7 +28,6 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       role: payload.role,
     };
     
-    this.logger.debug(`JWT Strategy returning user: ${JSON.stringify(user)}`);
     return user;
   }
 } 

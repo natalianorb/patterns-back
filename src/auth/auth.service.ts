@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException, Logger } from '@nestjs/common';
+import { Injectable, UnauthorizedException, Logger, BadRequestException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { UsersService } from '../users/users.service';
 import { ProgressService } from '../progress/progress.service';
@@ -15,34 +15,44 @@ export class AuthService {
   ) {}
 
   async validateUser(email: string, password: string): Promise<any> {
-    const user = await this.usersService.findByEmail(email);
-    if (user && await bcrypt.compare(password, user.password)) {
-      const { password, ...result } = user.toObject();
-      return result;
+    try {
+      const user = await this.usersService.findByEmail(email);
+      
+      if (!user) {
+        return null;
+      }
+
+      const isPasswordValid = await bcrypt.compare(password, user.password);
+      
+      if (user && isPasswordValid) {
+        const { password, ...result } = user.toObject();
+        return result;
+      }
+      
+      return null;
+    } catch (error) {
+      this.logger.error(`[validateUser] Error during validation: ${error.message}`, error.stack);
+      throw error;
     }
-    return null;
   }
 
   async login(user: any) {
-    this.logger.debug(`Login attempt for user: ${JSON.stringify(user)}`);
-    
     // Ensure we have a valid user ID
     const userId = user._id?.toString() || user.id;
     if (!userId) {
-      this.logger.error('User object missing ID field');
       throw new UnauthorizedException('Invalid user data');
     }
 
+    // Include minimal user data in the token
     const payload = { 
-      email: user.email, 
       sub: userId,
-      role: user.role 
+      email: user.email,
+      username: user.username,
+      role: user.role,
+      preferredLanguage: user.preferredLanguage
     };
     
-    this.logger.debug(`JWT Payload being created: ${JSON.stringify(payload)}`);
-    
     const token = this.jwtService.sign(payload);
-    this.logger.debug(`JWT Token generated: ${token.substring(0, 20)}...`);
     
     return {
       access_token: token,
@@ -57,24 +67,35 @@ export class AuthService {
   }
 
   async register(userData: any) {
-    this.logger.debug(`Registering new user: ${JSON.stringify(userData)}`);
-    
-    const hashedPassword = await bcrypt.hash(userData.password, 10);
-    const user = await this.usersService.create({
-      ...userData,
-      password: hashedPassword,
-    });
-    
-    // Create initial progress document for the user
     try {
-      await this.progressService.create(user._id.toString(), null);
-      this.logger.debug(`Created initial progress document for user: ${user._id}`);
-    } catch (error) {
-      this.logger.error(`Failed to create progress document: ${error.message}`);
-      // Don't throw here, as the user is already created
-    }
+      // Check if user already exists
+      const existingUser = await this.usersService.findByEmail(userData.email);
+      if (existingUser) {
+        throw new BadRequestException('User with this email already exists');
+      }
 
-    const { password, ...result } = user.toObject();
-    return result;
+      // Hash the password
+      const hashedPassword = await bcrypt.hash(userData.password, 10);
+      
+      // Create the user
+      const user = await this.usersService.create({
+        ...userData,
+        password: hashedPassword,
+      });
+      
+      // Create initial progress document
+      try {
+        await this.progressService.create(user._id.toString(), null);
+      } catch (error) {
+        this.logger.error(`[register] Failed to create progress document: ${error.message}`, error.stack);
+        // Don't throw here, as the user is already created
+      }
+
+      const { password, ...result } = user.toObject();
+      return result;
+    } catch (error) {
+      this.logger.error(`[register] Registration failed: ${error.message}`, error.stack);
+      throw error;
+    }
   }
 } 

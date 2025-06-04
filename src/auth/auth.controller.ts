@@ -18,7 +18,6 @@ export class AuthController {
   @ApiResponse({ status: 200, description: 'User successfully logged in' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   async login(@Request() req) {
-    this.logger.debug(`Login request for user: ${JSON.stringify(req.user)}`);
     return this.authService.login(req.user);
   }
 
@@ -27,7 +26,6 @@ export class AuthController {
   @ApiResponse({ status: 201, description: 'User successfully registered' })
   @ApiResponse({ status: 400, description: 'Bad request' })
   async register(@Body() userData: any) {
-    this.logger.debug(`Register request with data: ${JSON.stringify(userData)}`);
     return this.authService.register(userData);
   }
 
@@ -37,7 +35,6 @@ export class AuthController {
   @ApiResponse({ status: 200, description: 'Profile retrieved successfully' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   getProfile(@Request() req) {
-    this.logger.debug(`Profile request - User from request: ${JSON.stringify(req.user)}`);
     return req.user;
   }
 } 

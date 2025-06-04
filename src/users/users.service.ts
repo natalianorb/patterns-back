@@ -1,17 +1,25 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Logger } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { User, UserDocument } from './schemas/user.schema';
 
 @Injectable()
 export class UsersService {
+  private readonly logger = new Logger(UsersService.name);
+
   constructor(
     @InjectModel(User.name) private userModel: Model<UserDocument>,
   ) {}
 
   async create(createUserDto: any): Promise<UserDocument> {
-    const createdUser = new this.userModel(createUserDto);
-    return createdUser.save();
+    try {
+      const createdUser = new this.userModel(createUserDto);
+      const savedUser = await createdUser.save();
+      return savedUser;
+    } catch (error) {
+      this.logger.error(`[create] Error creating user: ${error.message}`, error.stack);
+      throw error;
+    }
   }
 
   async findAll(): Promise<UserDocument[]> {
@@ -27,7 +35,13 @@ export class UsersService {
   }
 
   async findByEmail(email: string): Promise<UserDocument> {
-    return this.userModel.findOne({ email }).exec();
+    try {
+      const user = await this.userModel.findOne({ email }).exec();
+      return user;
+    } catch (error) {
+      this.logger.error(`[findByEmail] Error searching for user: ${error.message}`, error.stack);
+      throw error;
+    }
   }
 
   async update(id: string, updateUserDto: any): Promise<UserDocument> {
