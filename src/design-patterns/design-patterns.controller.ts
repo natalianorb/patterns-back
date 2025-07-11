@@ -1,4 +1,14 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Logger } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseGuards,
+  Logger,
+} from '@nestjs/common';
 import { DesignPatternsService } from './design-patterns.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -73,4 +83,4 @@ export class DesignPatternsController {
   addQuiz(@Param('id') id: string, @Body() quiz: any) {
     return this.designPatternsService.addQuiz(id, quiz);
   }
-} 
+}

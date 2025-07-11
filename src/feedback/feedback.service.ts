@@ -60,4 +60,4 @@ export class FeedbackService {
     const sum = feedbacks.reduce((acc, curr) => acc + curr.rating, 0);
     return sum / feedbacks.length;
   }
-} 
+}

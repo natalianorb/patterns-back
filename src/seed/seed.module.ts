@@ -8,4 +8,4 @@ import { DesignPatternsModule } from '../design-patterns/design-patterns.module'
   controllers: [SeedController],
   providers: [SeedService],
 })
-export class SeedModule {} 
+export class SeedModule {}

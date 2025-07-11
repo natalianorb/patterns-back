@@ -7,9 +7,7 @@ import { User, UserDocument } from './schemas/user.schema';
 export class UsersService {
   private readonly logger = new Logger(UsersService.name);
 
-  constructor(
-    @InjectModel(User.name) private userModel: Model<UserDocument>,
-  ) {}
+  constructor(@InjectModel(User.name) private userModel: Model<UserDocument>) {}
 
   async create(createUserDto: any): Promise<UserDocument> {
     try {
@@ -78,4 +76,4 @@ export class UsersService {
     }
     return user;
   }
-} 
+}

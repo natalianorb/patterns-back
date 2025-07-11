@@ -11,7 +11,9 @@ export class SeedService {
     try {
       this.logger.log('Starting database seeding...');
       const patterns = await this.designPatternsService.seedPatterns();
-      this.logger.log(`Database seeding completed successfully. Seeded ${patterns.length} patterns.`);
+      this.logger.log(
+        `Database seeding completed successfully. Seeded ${patterns.length} patterns.`,
+      );
       this.logger.debug('Seeded patterns:', patterns);
       return patterns;
     } catch (error) {
@@ -19,4 +21,4 @@ export class SeedService {
       throw error;
     }
   }
-} 
+}

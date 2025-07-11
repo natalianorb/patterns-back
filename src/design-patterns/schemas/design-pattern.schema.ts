@@ -17,7 +17,10 @@ export class DesignPattern {
   @Prop({ required: true })
   descriptionRu: string;
 
-  @Prop({ required: true, enum: ['CREATIONAL', 'STRUCTURAL', 'BEHAVIORAL', 'ARCHITECTURAL'] })
+  @Prop({
+    required: true,
+    enum: ['CREATIONAL', 'STRUCTURAL', 'BEHAVIORAL', 'ARCHITECTURAL'],
+  })
   category: string;
 
   @Prop({ required: true, enum: ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'] })
@@ -57,4 +60,4 @@ export class DesignPattern {
   updatedAt: Date;
 }
 
-export const DesignPatternSchema = SchemaFactory.createForClass(DesignPattern); 
+export const DesignPatternSchema = SchemaFactory.createForClass(DesignPattern);

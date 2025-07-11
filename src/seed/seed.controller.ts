@@ -9,4 +9,4 @@ export class SeedController {
   async seed() {
     return this.seedService.seed();
   }
-} 
+}

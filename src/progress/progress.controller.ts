@@ -1,4 +1,15 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Request, Logger } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseGuards,
+  Request,
+  Logger,
+} from '@nestjs/common';
 import { ProgressService } from './progress.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { UsersService } from '../users/users.service';
@@ -78,20 +89,20 @@ export class ProgressController {
         results.push({
           userId: user._id,
           success: true,
-          progressId: progress._id
+          progressId: progress._id,
         });
       } catch (error) {
         results.push({
           userId: user._id,
           success: false,
-          error: error.message
+          error: error.message,
         });
       }
     }
 
     return {
       message: 'Progress seeding completed',
-      results
+      results,
     };
   }
-} 
+}

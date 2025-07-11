@@ -17,7 +17,8 @@ import { SeedModule } from './seed/seed.module';
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => {
-        const uri = configService.get<string>('MONGODB_URI') || 'mongodb://localhost:27017/design-patterns';
+        const uri =
+          configService.get<string>('MONGODB_URI') || 'mongodb://localhost:27017/design-patterns';
         console.log('Connecting to MongoDB:', uri);
         return {
           uri,
@@ -35,4 +36,4 @@ import { SeedModule } from './seed/seed.module';
     SeedModule,
   ],
 })
-export class AppModule {} 
+export class AppModule {}

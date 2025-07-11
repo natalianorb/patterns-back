@@ -49,10 +49,7 @@ export class UsersController {
   }
 
   @Patch(':id/achievements')
-  addAchievement(
-    @Param('id') id: string,
-    @Body('achievement') achievement: string,
-  ) {
+  addAchievement(@Param('id') id: string, @Body('achievement') achievement: string) {
     return this.usersService.addAchievement(id, achievement);
   }
-} 
+}

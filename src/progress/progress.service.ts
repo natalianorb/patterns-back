@@ -10,7 +10,8 @@ export class ProgressService {
 
   constructor(
     @InjectModel(Progress.name) private progressModel: Model<Progress>,
-    @InjectModel(DesignPattern.name) private designPatternModel: Model<DesignPattern>
+    @InjectModel(DesignPattern.name)
+    private designPatternModel: Model<DesignPattern>,
   ) {}
 
   async create(userId: string, patternId: string | null): Promise<Progress> {
@@ -24,37 +25,38 @@ export class ProgressService {
 
   async findByUserAndPattern(userId: string, patternId: string): Promise<Progress> {
     this.logger.debug(`Finding progress for user ${userId} and pattern ${patternId}`);
-    
+
     // If patternId is "dashboard", return the initial progress document
     if (patternId === 'dashboard') {
-      const progress = await this.progressModel.findOne({ 
-        userId,
-        patternId: null
-      }).exec();
-      
+      const progress = await this.progressModel
+        .findOne({
+          userId,
+          patternId: null,
+        })
+        .exec();
+
       if (!progress) {
         this.logger.debug('Initial progress not found, creating one');
         return this.create(userId, null);
       }
-      
+
       this.logger.debug(`Found initial progress: ${JSON.stringify(progress)}`);
       return progress;
     }
-    
+
     // For regular pattern progress
-    const progress = await this.progressModel.findOne({ 
-      userId, 
-      $or: [
-        { patternId: patternId },
-        { patternId: null }
-      ]
-    }).exec();
-    
+    const progress = await this.progressModel
+      .findOne({
+        userId,
+        $or: [{ patternId: patternId }, { patternId: null }],
+      })
+      .exec();
+
     if (!progress) {
       this.logger.debug('Progress not found');
       throw new NotFoundException('Progress not found');
     }
-    
+
     this.logger.debug(`Found progress: ${JSON.stringify(progress)}`);
     return progress;
   }
@@ -80,7 +82,11 @@ export class ProgressService {
     return progress;
   }
 
-  async addCompletedExample(userId: string, patternId: string, exampleId: string): Promise<Progress> {
+  async addCompletedExample(
+    userId: string,
+    patternId: string,
+    exampleId: string,
+  ): Promise<Progress> {
     const progress = await this.findByUserAndPattern(userId, patternId);
     if (!progress.completedExamples.includes(exampleId)) {
       progress.completedExamples.push(exampleId);
@@ -99,42 +105,42 @@ export class ProgressService {
 
   async getDashboardData(userId: string) {
     this.logger.debug(`Getting dashboard data for user: ${userId}`);
-    
+
     // Get user's progress
     let progressList = await this.findAllByUser(userId);
     this.logger.debug(`Found ${progressList.length} progress documents`);
-    
+
     // If no progress exists, create initial progress
     if (progressList.length === 0) {
       this.logger.debug('No progress found, creating initial progress');
       const initialProgress = await this.create(userId, null);
       progressList = [initialProgress];
     }
-    
+
     // Get all design patterns to calculate category progress
     const patterns = await this.designPatternModel.find();
     this.logger.debug(`Found ${patterns.length} design patterns`);
-    
+
     // Calculate overall progress
     const completedPatterns = progressList.reduce((acc, progress) => {
       return [...acc, ...(progress.completedPatterns || [])];
     }, []);
-    const overallProgress = patterns.length > 0 
-      ? Math.round((completedPatterns.length / patterns.length) * 100)
-      : 0;
+    const overallProgress =
+      patterns.length > 0 ? Math.round((completedPatterns.length / patterns.length) * 100) : 0;
 
     // Calculate category progress
     const categories = ['CREATIONAL', 'STRUCTURAL', 'BEHAVIORAL', 'ARCHITECTURAL'];
-    const patternCategories = categories.map(category => {
-      const categoryPatterns = patterns.filter(p => p.category === category);
-      const completedCategoryPatterns = completedPatterns.filter(p => 
-        categoryPatterns.some(cp => cp._id.toString() === p.toString())
+    const patternCategories = categories.map((category) => {
+      const categoryPatterns = patterns.filter((p) => p.category === category);
+      const completedCategoryPatterns = completedPatterns.filter((p) =>
+        categoryPatterns.some((cp) => cp._id.toString() === p.toString()),
       );
       return {
         name: `${category} Patterns`,
-        progress: categoryPatterns.length > 0
-          ? Math.round((completedCategoryPatterns.length / categoryPatterns.length) * 100)
-          : 0
+        progress:
+          categoryPatterns.length > 0
+            ? Math.round((completedCategoryPatterns.length / categoryPatterns.length) * 100)
+            : 0,
       };
     });
 
@@ -147,7 +153,7 @@ export class ProgressService {
     return {
       overallProgress,
       patternCategories,
-      recentActivities
+      recentActivities,
     };
   }
-} 
+}

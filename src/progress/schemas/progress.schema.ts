@@ -25,12 +25,14 @@ export class Progress extends Document {
   completedPatterns: Types.ObjectId[];
 
   @Prop({
-    type: [{
-      icon: String,
-      title: String,
-      time: String
-    }],
-    default: []
+    type: [
+      {
+        icon: String,
+        title: String,
+        time: String,
+      },
+    ],
+    default: [],
   })
   activities: Array<{
     icon: string;
@@ -39,4 +41,4 @@ export class Progress extends Document {
   }>;
 }
 
-export const ProgressSchema = SchemaFactory.createForClass(Progress); 
+export const ProgressSchema = SchemaFactory.createForClass(Progress);

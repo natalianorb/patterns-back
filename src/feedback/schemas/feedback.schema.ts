@@ -8,7 +8,11 @@ export class Feedback {
   @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'User', required: true })
   userId: string;
 
-  @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'DesignPattern', required: true })
+  @Prop({
+    type: MongooseSchema.Types.ObjectId,
+    ref: 'DesignPattern',
+    required: true,
+  })
   patternId: string;
 
   @Prop({ required: true })
@@ -27,4 +31,4 @@ export class Feedback {
   updatedAt: Date;
 }
 
-export const FeedbackSchema = SchemaFactory.createForClass(Feedback); 
+export const FeedbackSchema = SchemaFactory.createForClass(Feedback);

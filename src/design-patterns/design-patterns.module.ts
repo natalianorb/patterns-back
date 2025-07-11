@@ -5,13 +5,9 @@ import { DesignPatternsService } from './design-patterns.service';
 import { DesignPattern, DesignPatternSchema } from './schemas/design-pattern.schema';
 
 @Module({
-  imports: [
-    MongooseModule.forFeature([
-      { name: DesignPattern.name, schema: DesignPatternSchema }
-    ])
-  ],
+  imports: [MongooseModule.forFeature([{ name: DesignPattern.name, schema: DesignPatternSchema }])],
   controllers: [DesignPatternsController],
   providers: [DesignPatternsService],
-  exports: [DesignPatternsService]
+  exports: [DesignPatternsService],
 })
-export class DesignPatternsModule {} 
+export class DesignPatternsModule {}

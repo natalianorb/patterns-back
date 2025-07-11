@@ -1,4 +1,14 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Request } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseGuards,
+  Request,
+} from '@nestjs/common';
 import { FeedbackService } from './feedback.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -40,11 +50,7 @@ export class FeedbackController {
   }
 
   @Patch(':id')
-  update(
-    @Request() req,
-    @Param('id') id: string,
-    @Body() updateFeedbackDto: any,
-  ) {
+  update(@Request() req, @Param('id') id: string, @Body() updateFeedbackDto: any) {
     return this.feedbackService.update(id, updateFeedbackDto);
   }
 
@@ -57,4 +63,4 @@ export class FeedbackController {
   getAverageRating(@Param('patternId') patternId: string) {
     return this.feedbackService.getAverageRating(patternId);
   }
-} 
+}

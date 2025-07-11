@@ -59,7 +59,10 @@ export class DesignPatternsService {
     return pattern.save();
   }
 
-  async updateDifficulty(id: string, difficulty: 'EASY' | 'MEDIUM' | 'HARD'): Promise<DesignPatternDocument> {
+  async updateDifficulty(
+    id: string,
+    difficulty: 'EASY' | 'MEDIUM' | 'HARD',
+  ): Promise<DesignPatternDocument> {
     const pattern = await this.findById(id);
     pattern.difficulty = difficulty;
     return pattern.save();
@@ -76,27 +79,21 @@ export class DesignPatternsService {
       {
         name: 'Singleton',
         nameRu: 'Одиночка',
-        description: 'Ensures a class has only one instance and provides a global point of access to it.',
-        descriptionRu: 'Гарантирует, что у класса есть только один экземпляр, и предоставляет глобальную точку доступа к нему.',
+        description:
+          'Ensures a class has only one instance and provides a global point of access to it.',
+        descriptionRu:
+          'Гарантирует, что у класса есть только один экземпляр, и предоставляет глобальную точку доступа к нему.',
         category: 'CREATIONAL',
         difficulty: 'BEGINNER',
-        examples: [
-          'Database connection',
-          'Configuration manager',
-          'Logger'
-        ],
-        examplesRu: [
-          'Подключение к базе данных',
-          'Менеджер конфигурации',
-          'Логгер'
-        ],
+        examples: ['Database connection', 'Configuration manager', 'Logger'],
+        examplesRu: ['Подключение к базе данных', 'Менеджер конфигурации', 'Логгер'],
         useCases: [
           'When you need to ensure only one instance of a class exists',
-          'When you want to provide global access to that instance'
+          'When you want to provide global access to that instance',
         ],
         useCasesRu: [
           'Когда нужно гарантировать существование только одного экземпляра класса',
-          'Когда нужно обеспечить глобальный доступ к этому экземпляру'
+          'Когда нужно обеспечить глобальный доступ к этому экземпляру',
         ],
         codeExample: `class Singleton {
   private static instance: Singleton;
@@ -157,36 +154,38 @@ Requirements:
               'To create multiple instances of a class',
               'To ensure only one instance of a class exists',
               'To create a new instance every time',
-              'To destroy existing instances'
+              'To destroy existing instances',
             ],
-            correctAnswer: 1
-          }
-        ]
+            correctAnswer: 1,
+          },
+        ],
       },
       {
         name: 'Factory Method',
         nameRu: 'Фабричный метод',
-        description: 'Defines an interface for creating an object, but lets subclasses decide which class to instantiate.',
-        descriptionRu: 'Определяет интерфейс для создания объекта, но позволяет подклассам решать, какой класс инстанцировать.',
+        description:
+          'Defines an interface for creating an object, but lets subclasses decide which class to instantiate.',
+        descriptionRu:
+          'Определяет интерфейс для создания объекта, но позволяет подклассам решать, какой класс инстанцировать.',
         category: 'CREATIONAL',
         difficulty: 'INTERMEDIATE',
         examples: [
           'UI component creation',
           'Document creation in word processors',
-          'Game object creation'
+          'Game object creation',
         ],
         examplesRu: [
           'Создание UI компонентов',
           'Создание документов в текстовых процессорах',
-          'Создание игровых объектов'
+          'Создание игровых объектов',
         ],
         useCases: [
           'When a class cannot anticipate the class of objects it must create',
-          'When a class wants its subclasses to specify the objects it creates'
+          'When a class wants its subclasses to specify the objects it creates',
         ],
         useCasesRu: [
           'Когда класс не может предвидеть класс объектов, которые он должен создать',
-          'Когда класс хочет, чтобы его подклассы определяли создаваемые объекты'
+          'Когда класс хочет, чтобы его подклассы определяли создаваемые объекты',
         ],
         codeExample: `interface Product {
   operation(): string;
@@ -274,12 +273,12 @@ Requirements:
               'It creates objects directly',
               'It allows subclasses to decide which class to instantiate',
               'It always creates the same type of object',
-              'It prevents object creation'
+              'It prevents object creation',
             ],
-            correctAnswer: 1
-          }
-        ]
-      }
+            correctAnswer: 1,
+          },
+        ],
+      },
     ];
 
     // Clear existing patterns
@@ -294,4 +293,4 @@ Requirements:
   async findOne(id: string): Promise<DesignPattern> {
     return this.designPatternModel.findById(id).exec();
   }
-} 
+}
