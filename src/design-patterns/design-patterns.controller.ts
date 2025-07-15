@@ -15,14 +15,13 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 
 @Controller('patterns')
-@UseGuards(JwtAuthGuard)
 export class DesignPatternsController {
   private readonly logger = new Logger(DesignPatternsController.name);
 
   constructor(private readonly designPatternsService: DesignPatternsService) {}
 
   @Post()
-  @UseGuards(RolesGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   create(@Body() createDesignPatternDto: any) {
     return this.designPatternsService.create(createDesignPatternDto);
@@ -47,28 +46,28 @@ export class DesignPatternsController {
   }
 
   @Patch(':id')
-  @UseGuards(RolesGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   update(@Param('id') id: string, @Body() updateDesignPatternDto: any) {
     return this.designPatternsService.update(id, updateDesignPatternDto);
   }
 
   @Delete(':id')
-  @UseGuards(RolesGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   remove(@Param('id') id: string) {
     return this.designPatternsService.remove(id);
   }
 
   @Post(':id/examples')
-  @UseGuards(RolesGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   addExample(@Param('id') id: string, @Body() example: any) {
     return this.designPatternsService.addExample(id, example);
   }
 
   @Patch(':id/difficulty')
-  @UseGuards(RolesGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   updateDifficulty(
     @Param('id') id: string,
@@ -78,7 +77,7 @@ export class DesignPatternsController {
   }
 
   @Post(':id/quizzes')
-  @UseGuards(RolesGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   addQuiz(@Param('id') id: string, @Body() quiz: any) {
     return this.designPatternsService.addQuiz(id, quiz);
