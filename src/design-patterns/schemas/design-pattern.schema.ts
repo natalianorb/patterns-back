@@ -19,11 +19,11 @@ export class DesignPattern {
 
   @Prop({
     required: true,
-    enum: ['CREATIONAL', 'STRUCTURAL', 'BEHAVIORAL', 'ARCHITECTURAL'],
+    enum: ['Creational', 'Structural', 'Behavioral', 'Architectural'],
   })
   category: string;
 
-  @Prop({ required: true, enum: ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'] })
+  @Prop({ required: true, enum: ['Beginner', 'Intermediate', 'Advanced'] })
   difficulty: string;
 
   @Prop({ required: true })

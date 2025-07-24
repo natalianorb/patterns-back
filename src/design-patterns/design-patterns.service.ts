@@ -83,8 +83,8 @@ export class DesignPatternsService {
           'Ensures a class has only one instance and provides a global point of access to it.',
         descriptionRu:
           'Гарантирует, что у класса есть только один экземпляр, и предоставляет глобальную точку доступа к нему.',
-        category: 'CREATIONAL',
-        difficulty: 'BEGINNER',
+        category: 'Creational',
+        difficulty: 'Beginner',
         examples: ['Database connection', 'Configuration manager', 'Logger'],
         examplesRu: ['Подключение к базе данных', 'Менеджер конфигурации', 'Логгер'],
         useCases: [
@@ -167,8 +167,8 @@ Requirements:
           'Defines an interface for creating an object, but lets subclasses decide which class to instantiate.',
         descriptionRu:
           'Определяет интерфейс для создания объекта, но позволяет подклассам решать, какой класс инстанцировать.',
-        category: 'CREATIONAL',
-        difficulty: 'INTERMEDIATE',
+        category: 'Creational',
+        difficulty: 'Intermediate',
         examples: [
           'UI component creation',
           'Document creation in word processors',
