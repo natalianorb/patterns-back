@@ -129,7 +129,7 @@ export class ProgressService {
       patterns.length > 0 ? Math.round((completedPatterns.length / patterns.length) * 100) : 0;
 
     // Calculate category progress
-    const categories = ['CREATIONAL', 'STRUCTURAL', 'BEHAVIORAL', 'ARCHITECTURAL'];
+    const categories = ['Creational', 'Structural', 'Behavioral', 'Architectural'];
     const patternCategories = categories.map((category) => {
       const categoryPatterns = patterns.filter((p) => p.category === category);
       const completedCategoryPatterns = completedPatterns.filter((p) =>
